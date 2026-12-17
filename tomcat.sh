@@ -1,4 +1,7 @@
 amazon-linux-extras install java-openjdk11 -y
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+export PATH=$JAVA_HOME/bin:$PATH
+echo $JAVA_HOME
 wget https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.125/bin/apache-tomcat-9.0.125.tar.gz
 tar -zxvf apache-tomcat-9.0.125.tar.gz
 sed -i '56  a\<role rolename="manager-gui"/>' apache-tomcat-9.0.125/conf/tomcat-users.xml
